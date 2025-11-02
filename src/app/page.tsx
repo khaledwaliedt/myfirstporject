@@ -58,6 +58,18 @@ const honors = [
     title: "1st Place, Purple Comet! Math Meet",
     description: "As part of Team Euler, our team ranked 1st nationally in this international online team mathematics competition.",
   },
+  {
+    icon: Award,
+    title: "National STEM School Innovation Award",
+    description:
+      "Awarded for the novel approach in the EEG-based health monitoring system, recognizing its potential for social impact and technical sophistication.",
+  },
+  {
+    icon: Medal,
+    title: "Robotics Nationals Qualification",
+    description:
+      "Led our school's team to qualify for the national robotics competition, placing in the top 5% among hundreds of teams in the regional qualifiers.",
+  },
 ];
 
 const activities = [
@@ -208,14 +220,14 @@ export default function Home() {
         <section id="honors" className="py-24">
             <div className="text-center mb-16">
                 <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-foreground">
-                <span className="title-stroke">Honors</span> & Awards
+                <span className="title-stroke">Honors</span> &amp; Awards
                 </h1>
                 <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto">
                 Recognition of my dedication and achievements in various STEM fields.
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {honors.map((honor, index) => (
                 <Card key={index} className="bg-card/50 backdrop-blur-sm border-primary/20 shadow-lg flex flex-col text-center items-center p-8 transition-all duration-300 hover:-translate-y-2 hover:border-primary/50">
                     <div className="mb-6">
@@ -237,7 +249,7 @@ export default function Home() {
         <section id="activities" className="py-24">
             <div className="text-center mb-16">
                 <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-foreground">
-                Leadership & <span className="title-stroke">Volunteering</span>
+                Leadership &amp; <span className="title-stroke">Volunteering</span>
                 </h1>
                 <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto">
                 Engaging with and giving back to my community.
