@@ -1,0 +1,102 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Menu, X, Code } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/honors", label: "Honors" },
+  { href: "/contact", label: "Contact" },
+];
+
+export function Header() {
+  const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const NavLink = ({
+    href,
+    label,
+    isMobile = false,
+  }: {
+    href: string;
+    label: string;
+    isMobile?: boolean;
+  }) => {
+    const isActive = pathname === href;
+    return (
+      <Link
+        href={href}
+        onClick={() => isMobile && setIsMobileMenuOpen(false)}
+        className={cn(
+          "relative group transition-colors text-lg md:text-sm",
+          isActive ? "text-primary" : "text-muted-foreground hover:text-primary-foreground",
+          isMobile && "py-2"
+        )}
+      >
+        {label}
+        <span
+          className={cn(
+            "absolute bottom-0 left-0 w-full h-0.5 bg-primary transition-transform duration-300 ease-out",
+            isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+          )}
+        />
+      </Link>
+    );
+  };
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2">
+          <Code className="h-6 w-6 text-primary" />
+          <span className="font-bold">Khaled Sherif</span>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center space-x-6">
+          {navLinks.map((link) => (
+            <NavLink key={link.href} {...link} />
+          ))}
+        </nav>
+
+        {/* Mobile Navigation */}
+        <div className="md:hidden">
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
+              <div className="p-4">
+                <div className="flex justify-between items-center mb-6">
+                  <Link href="/" className="flex items-center gap-2">
+                     <Code className="h-6 w-6 text-primary" />
+                     <span className="font-bold">Khaled Sherif</span>
+                  </Link>
+                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
+                      <X className="h-6 w-6" />
+                      <span className="sr-only">Close menu</span>
+                    </Button>
+                </div>
+                <nav className="flex flex-col space-y-4">
+                  {navLinks.map((link) => (
+                    <NavLink key={link.href} {...link} isMobile />
+                  ))}
+                </nav>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
