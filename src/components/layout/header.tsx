@@ -9,11 +9,11 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/projects", label: "Projects" },
-  { href: "/honors", label: "Honors" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#honors", label: "Honors" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {
@@ -29,14 +29,17 @@ export function Header() {
     label: string;
     isMobile?: boolean;
   }) => {
-    const isActive = pathname === href;
+    // For single page, we check the hash. For now, let's keep it simple.
+    // A more robust solution would use IntersectionObserver to highlight the active link.
+    const isActive = pathname === href || (href.includes("#") && typeof window !== 'undefined' && window.location.hash === href.split('/')[1]);
+
     return (
       <Link
         href={href}
         onClick={() => isMobile && setIsMobileMenuOpen(false)}
         className={cn(
           "relative group transition-colors px-2 py-1",
-          isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-primary-foreground",
+          "text-muted-foreground hover:text-primary-foreground",
           isMobile && "text-lg w-full text-left"
         )}
       >

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Github, Linkedin, Twitter } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Twitter, Award, Medal, BrainCircuit } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
   Card,
@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ContactForm } from "./contact/contact-form";
 
 const projects = [
   {
@@ -36,6 +37,25 @@ const projects = [
   },
 ];
 
+const honors = [
+  {
+    icon: Award,
+    title: "National STEM School Innovation Award",
+    description: "Awarded for the novel approach in the EEG-based health monitoring system, recognizing its potential for social impact and technical sophistication.",
+  },
+  {
+    icon: Medal,
+    title: "Robotics Nationals Qualification",
+    description: "Led our school's team to qualify for the national robotics competition, placing in the top 5% among hundreds of teams in the regional qualifiers.",
+  },
+  {
+    icon: BrainCircuit,
+    title: "Math Olympiad Distinction",
+    description: "Achieved a distinction in the National Math Olympiad, ranking among the top 10% of participants nationwide through rigorous problem-solving tests.",
+  },
+];
+
+
 export default function Home() {
   const profileImage = PlaceHolderImages.find(
     (image) => image.id === "profile-picture"
@@ -58,7 +78,7 @@ export default function Home() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <section className="flex flex-col items-center justify-center min-h-[calc(100vh-8rem)] gap-12 py-12 text-center relative">
+        <section id="home" className="flex flex-col items-center justify-center min-h-[calc(100vh-8rem)] gap-12 py-12 text-center relative">
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(168,254,86,0.15)_0%,transparent_60%)]"></div>
 
           <div className="space-y-6">
@@ -71,34 +91,66 @@ export default function Home() {
             </p>
             <div className="flex gap-4 justify-center pt-4">
               <Button asChild size="lg">
-                <Link href="/contact">
+                <Link href="#contact">
                   Get in Touch <ArrowRight className="ml-2" />
                 </Link>
               </Button>
               <Button asChild variant="secondary" size="lg">
-                <Link href="/projects">View Projects</Link>
+                <Link href="#projects">View Projects</Link>
               </Button>
             </div>
           </div>
         </section>
 
-        <section className="py-24">
+        <section id="about" className="py-24">
+          <div className="max-w-4xl mx-auto">
+            <Card className="bg-card/50 backdrop-blur-sm border-primary/20 shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-4xl sm:text-5xl font-bold tracking-tight text-center text-primary-foreground">
+                  About Me
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6 md:p-8 text-lg space-y-6">
+                <p className="text-muted-foreground">
+                  I am a driven and innovative STEM student with a profound passion
+                  for leveraging technology to create a more sustainable future. My
+                  journey is fueled by a curiosity for how things work and a desire
+                  to solve real-world problems.
+                </p>
+                <p className="text-muted-foreground">
+                  My core interests lie at the intersection of sustainability,
+                  innovation, and technology. I am particularly fascinated by renewable
+                  energy, smart systems, and the application of programming to
+                  develop efficient and impactful solutions. From building water
+                  recycling prototypes to exploring brain-computer interfaces, I am
+                  constantly seeking new challenges that push the boundaries of my
+                  knowledge.
+                </p>
+                <p className="text-muted-foreground">
+                  As a leader in my school's robotics club and a participant in
+                  various STEM competitions, I thrive in collaborative environments
+                  where creativity and critical thinking are paramount. I believe that
+                  the next generation of technology holds the key to addressing our
+                  planet's most pressing environmental challenges, and I am excited
+                  to be part of that change.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section id="projects" className="py-24">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl text-primary-foreground">
-              Latest <span className="title-stroke">Projects</span>
+              My <span className="title-stroke">Projects</span>
             </h2>
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              A selection of my work.
+               A selection of projects that showcase my passion for technology and problem-solving.
             </p>
-             <div className="mt-8">
-              <Button asChild variant="outline">
-                <Link href="/projects">See all projects <ArrowRight className="ml-2" /></Link>
-              </Button>
-            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.slice(0, 3).map((project, index) => {
+            {projects.map((project, index) => {
               const image = PlaceHolderImages.find(img => img.id === project.image_id);
               return (
                 <Card key={index} className="flex flex-col overflow-hidden bg-card/50 backdrop-blur-sm border-primary/10 transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl">
@@ -115,7 +167,7 @@ export default function Home() {
                   )}
                   <CardHeader>
                     <CardTitle className="text-xl">{project.title}</CardTitle>
-                    <CardDescription className="pt-2 min-h-[100px]">{project.description}</CardDescription>
+                    <CardDescription className="pt-2 min-h-[120px]">{project.description}</CardDescription>
                   </CardHeader>
                   <CardContent className="flex-grow flex items-end">
                     <div className="flex flex-wrap gap-2">
@@ -130,16 +182,46 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="overflow-hidden py-24">
-            <div className="relative flex gap-8 whitespace-nowrap animate-marquee">
-                <h2 className="text-7xl font-semibold uppercase text-primary-foreground">My Skills</h2>
-                <h2 className="text-7xl font-semibold uppercase title-stroke">What I do</h2>
-                <h2 className="text-7xl font-semibold uppercase text-primary-foreground">My Skills</h2>
-                <h2 className="text-7xl font-semibold uppercase title-stroke">What I do</h2>
-                <h2 className="text-7xl font-semibold uppercase text-primary-foreground">My Skills</h2>
-                <h2 className="text-7xl font-semibold uppercase title-stroke">What I do</h2>
-                <h2 className="text-7xl font-semibold uppercase text-primary-foreground">My Skills</h2>
-                <h2 className="text-7xl font-semibold uppercase title-stroke">What I do</h2>
+        <section id="honors" className="py-24">
+            <div className="text-center mb-16">
+                <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-primary-foreground">
+                <span className="title-stroke">Honors</span> & Awards
+                </h1>
+                <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto">
+                Recognition of my dedication and achievements in various STEM fields.
+                </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {honors.map((honor, index) => (
+                <Card key={index} className="bg-card/50 backdrop-blur-sm border-primary/20 shadow-lg flex flex-col text-center items-center p-8 transition-all duration-300 hover:-translate-y-2 hover:border-primary/50">
+                    <div className="mb-6">
+                    <honor.icon className="h-16 w-16 text-primary" />
+                    </div>
+                    <CardHeader className="p-0">
+                    <CardTitle className="text-2xl">{honor.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-0 mt-4 flex-grow">
+                    <p className="text-muted-foreground">
+                        {honor.description}
+                    </p>
+                    </CardContent>
+                </Card>
+                ))}
+            </div>
+        </section>
+        
+        <section id="contact" className="py-24">
+            <div className="container mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+                <div className="text-center mb-12">
+                    <h1 className="text-5xl font-bold tracking-tight sm:text-6xl text-primary-foreground">
+                    Get In Touch
+                    </h1>
+                    <p className="mt-4 text-xl text-muted-foreground">
+                    Have a question or want to work together? Send me a message.
+                    </p>
+                </div>
+                <ContactForm />
             </div>
         </section>
 

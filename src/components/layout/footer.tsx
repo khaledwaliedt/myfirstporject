@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Button } from "../ui/button";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/projects", label: "Projects" },
-  { href: "/honors", label: "Honors" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#honors", label: "Honors" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Footer() {
@@ -51,12 +51,12 @@ export function Footer() {
                  <h3 className="font-semibold text-primary-foreground mb-4">My Work</h3>
                  <ul className="space-y-2">
                      <li>
-                        <Link href="/projects" className="text-muted-foreground hover:text-primary-foreground transition-colors">
+                        <Link href="/#projects" className="text-muted-foreground hover:text-primary-foreground transition-colors">
                             Projects
                         </Link>
                      </li>
                      <li>
-                        <Link href="/honors" className="text-muted-foreground hover:text-primary-foreground transition-colors">
+                        <Link href="/#honors" className="text-muted-foreground hover:text-primary-foreground transition-colors">
                             Honors
                         </Link>
                      </li>
@@ -66,7 +66,7 @@ export function Footer() {
                  <h3 className="font-semibold text-primary-foreground mb-4">Get In Touch</h3>
                  <p className="text-muted-foreground mb-4">Ready to build something amazing? Let&apos;s connect.</p>
                  <Button asChild>
-                     <Link href="/contact">Contact Me</Link>
+                     <Link href="/#contact">Contact Me</Link>
                  </Button>
             </div>
         </div>

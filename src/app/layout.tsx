@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
+import { Starfield } from "@/components/ui/starfield";
 
 export const metadata: Metadata = {
   title: "Khaled Sherif | STEM Student & Innovator",
@@ -32,7 +33,12 @@ export default function RootLayout({
           "font-body antialiased bg-background text-foreground min-h-screen flex flex-col"
         )}
       >
-        <div className="grain" />
+        <Starfield
+            starCount={1000}
+            starColor={[255, 255, 255]}
+            speedFactor={0.05}
+            backgroundColor="black"
+        />
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />
