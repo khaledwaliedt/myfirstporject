@@ -26,13 +26,18 @@ export function Footer() {
     <footer className="w-full border-t border-border/20 bg-background/90 backdrop-blur-sm mt-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col items-center justify-center gap-6">
-           <Link href="#home" onClick={(e) => handleLinkClick(e, '#home')} className="flex items-center gap-2">
+           <div onClick={() => {
+                const targetElement = document.getElementById('home');
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: "smooth" });
+                }
+           }} className="flex items-center gap-2 cursor-pointer">
               <Code className="h-7 w-7 text-primary" />
               <span className="text-lg font-bold">Khaled Sherif</span>
-          </Link>
+          </div>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {navLinks.map(link => (
-                <a key={link.href} href={link.href} onClick={(e) => handleLinkClick(e, link.href)} className="text-muted-foreground hover:text-primary-foreground transition-colors">
+                <a key={link.href} onClick={(e) => handleLinkClick(e, link.href)} className="text-muted-foreground hover:text-primary-foreground transition-colors cursor-pointer">
                     {link.label}
                 </a>
             ))}
@@ -43,14 +48,14 @@ export function Footer() {
             © {new Date().getFullYear()} Khaled Sherif. All rights reserved.
             </p>
              <div className="flex space-x-2">
-                <Button asChild variant="ghost" size="icon">
-                    <Link href="#"><Github /></Link>
+                <Button variant="ghost" size="icon">
+                    <Github />
                 </Button>
-                 <Button asChild variant="ghost" size="icon">
-                    <Link href="#"><Linkedin/></Link>
+                 <Button variant="ghost" size="icon">
+                    <Linkedin/>
                 </Button>
-                 <Button asChild variant="ghost" size="icon">
-                    <Link href="#"><Twitter /></Link>
+                 <Button variant="ghost" size="icon">
+                    <Twitter />
                 </Button>
             </div>
         </div>
