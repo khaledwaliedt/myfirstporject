@@ -1,17 +1,30 @@
 "use client";
 
+import Link from "next/link";
 import { Code, Github, Linkedin, Twitter } from "lucide-react";
 
 const navLinks = [
-  { label: "Home" },
-  { label: "About" },
-  { label: "Projects" },
-  { label: "Honors" },
-  { label: "Contact" },
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Honors", href: "#honors" },
+  { label: "Activities", href: "#activities" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export function Footer() {
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const targetId = href.substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+  
   const handleLogoClick = () => {
     const targetElement = document.getElementById('home');
     if (targetElement) {
