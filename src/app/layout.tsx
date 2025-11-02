@@ -23,15 +23,16 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
       <body
         className={cn(
-          "font-body antialiased bg-gradient-to-b from-[#35577D] to-[#141E30] text-foreground min-h-screen flex flex-col"
+          "font-body antialiased bg-background text-foreground min-h-screen flex flex-col"
         )}
       >
+        <div className="grain" />
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />

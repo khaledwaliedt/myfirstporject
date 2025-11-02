@@ -8,6 +8,8 @@ import {
 } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const projects = [
   {
@@ -35,12 +37,12 @@ const projects = [
 
 export default function ProjectsPage() {
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 animate-fade-in">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl text-primary-foreground">
-          My Projects
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-24">
+      <div className="text-center mb-16">
+        <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-primary-foreground">
+          My <span className="title-stroke">Projects</span>
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+        <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto">
           A selection of projects that showcase my passion for technology and
           problem-solving.
         </p>
@@ -50,9 +52,9 @@ export default function ProjectsPage() {
         {projects.map((project, index) => {
           const image = PlaceHolderImages.find(img => img.id === project.image_id);
           return (
-            <Card key={index} className="flex flex-col overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+            <Card key={index} className="flex flex-col overflow-hidden bg-card/50 backdrop-blur-sm border-primary/10 transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl">
               {image && (
-                <div className="relative h-48 w-full">
+                <div className="relative h-56 w-full">
                   <Image
                     src={image.imageUrl}
                     alt={image.description}
@@ -64,7 +66,7 @@ export default function ProjectsPage() {
               )}
               <CardHeader>
                 <CardTitle className="text-xl">{project.title}</CardTitle>
-                <CardDescription className="pt-2">{project.description}</CardDescription>
+                <CardDescription className="pt-2 min-h-[120px]">{project.description}</CardDescription>
               </CardHeader>
               <CardContent className="flex-grow flex items-end">
                 <div className="flex flex-wrap gap-2">
@@ -77,6 +79,16 @@ export default function ProjectsPage() {
           );
         })}
       </div>
+      <div className="text-center mt-20">
+          <h2 className="text-3xl font-bold tracking-tight text-primary-foreground">
+            Interested in my achievements?
+          </h2>
+          <Button asChild size="lg" className="mt-6">
+            <Link href="/honors">
+              View Honors & Awards
+            </Link>
+          </Button>
+        </div>
     </div>
   );
 }

@@ -35,15 +35,15 @@ export function Header() {
         href={href}
         onClick={() => isMobile && setIsMobileMenuOpen(false)}
         className={cn(
-          "relative group transition-colors text-lg md:text-sm",
-          isActive ? "text-primary" : "text-muted-foreground hover:text-primary-foreground",
-          isMobile && "py-2"
+          "relative group transition-colors px-2 py-1",
+          isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-primary-foreground",
+          isMobile && "text-lg w-full text-left"
         )}
       >
         {label}
         <span
           className={cn(
-            "absolute bottom-0 left-0 w-full h-0.5 bg-primary transition-transform duration-300 ease-out",
+            "absolute bottom-0 left-0 w-full h-0.5 bg-primary transition-transform duration-300 ease-out origin-left",
             isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
           )}
         />
@@ -52,15 +52,15 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 w-full border-b border-border/20 bg-background/50 backdrop-blur-sm">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
-          <Code className="h-6 w-6 text-primary" />
-          <span className="font-bold">Khaled Sherif</span>
+          <Code className="h-7 w-7 text-primary" />
+          <span className="text-lg font-bold">Khaled Sherif</span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-6">
+        <nav className="hidden md:flex items-center space-x-4">
           {navLinks.map((link) => (
             <NavLink key={link.href} {...link} />
           ))}
@@ -75,10 +75,10 @@ export function Header() {
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
+            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background/80 backdrop-blur-lg">
               <div className="p-4">
-                <div className="flex justify-between items-center mb-6">
-                  <Link href="/" className="flex items-center gap-2">
+                <div className="flex justify-between items-center mb-8">
+                  <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2">
                      <Code className="h-6 w-6 text-primary" />
                      <span className="font-bold">Khaled Sherif</span>
                   </Link>
