@@ -2,23 +2,53 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Menu, X, Code } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { href: "/#home", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#honors", label: "Honors" },
-  { href: "/#contact", label: "Contact" },
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#honors", label: "Honors" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function Header() {
-  const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const sections = navLinks.map(link => document.getElementById(link.href.substring(1)));
+      const scrollPosition = window.scrollY + window.innerHeight / 2;
+
+      for (const section of sections) {
+        if (section) {
+          if (scrollPosition >= section.offsetTop && scrollPosition < section.offsetTop + section.offsetHeight) {
+            setActiveSection(section.id);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+  
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.substring(1);
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
 
   const NavLink = ({
     href,
@@ -29,14 +59,16 @@ export function Header() {
     label: string;
     isMobile?: boolean;
   }) => {
-    // For single page, we check the hash. For now, let's keep it simple.
-    // A more robust solution would use IntersectionObserver to highlight the active link.
-    const isActive = pathname === href || (href.includes("#") && typeof window !== 'undefined' && window.location.hash === href.split('/')[1]);
+    
+    const isActive = activeSection === href.substring(1);
 
     return (
       <Link
         href={href}
-        onClick={() => isMobile && setIsMobileMenuOpen(false)}
+        onClick={(e) => {
+          if(isMobile) setIsMobileMenuOpen(false);
+          handleLinkClick(e, href)
+        }}
         className={cn(
           "relative group transition-colors px-2 py-1",
           "text-muted-foreground hover:text-primary-foreground",

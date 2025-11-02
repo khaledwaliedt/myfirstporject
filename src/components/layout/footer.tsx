@@ -1,16 +1,27 @@
+"use client";
+
 import { Code, Github, Linkedin, Twitter } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
 
 const navLinks = [
-  { href: "/#home", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#honors", label: "Honors" },
-  { href: "/#contact", label: "Contact" },
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#honors", label: "Honors" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function Footer() {
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.substring(1);
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <footer className="w-full border-t border-border/20 bg-background/50 backdrop-blur-sm mt-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -40,9 +51,9 @@ export function Footer() {
                  <ul className="space-y-2">
                     {navLinks.map(link => (
                         <li key={link.href}>
-                            <Link href={link.href} className="text-muted-foreground hover:text-primary-foreground transition-colors">
+                            <a href={link.href} onClick={(e) => handleLinkClick(e, link.href)} className="text-muted-foreground hover:text-primary-foreground transition-colors">
                                 {link.label}
-                            </Link>
+                            </a>
                         </li>
                     ))}
                  </ul>
@@ -51,22 +62,22 @@ export function Footer() {
                  <h3 className="font-semibold text-primary-foreground mb-4">My Work</h3>
                  <ul className="space-y-2">
                      <li>
-                        <Link href="/#projects" className="text-muted-foreground hover:text-primary-foreground transition-colors">
+                        <a href="#projects" onClick={(e) => handleLinkClick(e, "#projects")} className="text-muted-foreground hover:text-primary-foreground transition-colors">
                             Projects
-                        </Link>
+                        </a>
                      </li>
                      <li>
-                        <Link href="/#honors" className="text-muted-foreground hover:text-primary-foreground transition-colors">
+                        <a href="#honors" onClick={(e) => handleLinkClick(e, "#honors")} className="text-muted-foreground hover:text-primary-foreground transition-colors">
                             Honors
-                        </Link>
+                        </a>
                      </li>
                  </ul>
             </div>
              <div className="lg:col-span-3">
                  <h3 className="font-semibold text-primary-foreground mb-4">Get In Touch</h3>
-                 <p className="text-muted-foreground mb-4">Ready to build something amazing? Let&apos;s connect.</p>
+                 <p className="text-muted-foreground mb-4">Ready to build something amazing? Let's connect.</p>
                  <Button asChild>
-                     <Link href="/#contact">Contact Me</Link>
+                     <a href="#contact" onClick={(e) => handleLinkClick(e, "#contact")}>Contact Me</a>
                  </Button>
             </div>
         </div>
