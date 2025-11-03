@@ -20,8 +20,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { ContactForm } from "@/app/contact/contact-form";
+import { placeholderImages } from "@/lib/placeholder-images.json";
 
 const projects = [
   {
@@ -29,21 +29,21 @@ const projects = [
     description:
       "Developed a non-invasive health monitoring system using Electroencephalography (EEG) to analyze brain signals for early detection of neurological abnormalities. The project involved signal processing, machine learning model training, and a custom user interface for data visualization.",
     tags: ["Health Tech", "Machine Learning", "Signal Processing"],
-    image: PlaceHolderImages.find((img) => img.id === "eeg-system"),
+    image: placeholderImages.find((img) => img.id === "eeg-system"),
   },
   {
     title: "Robotics Club Leadership",
     description:
       "Led a team of 15 students in the National Robotics Competition. As the team captain and lead programmer, I was responsible for designing the robot's control system, developing autonomous algorithms, and mentoring junior members. Our team successfully qualified for the nationals.",
     tags: ["Robotics", "Leadership", "C++", "Python"],
-    image: PlaceHolderImages.find((img) => img.id === "robotics-club"),
+    image: placeholderImages.find((img) => img.id === "robotics-club"),
   },
   {
     title: "Water Recycling and Sustainability Prototype",
     description:
       "Designed and built a functional prototype for a small-scale greywater recycling system for residential use. This project focused on creating an affordable, low-maintenance solution using multi-stage filtration and IoT-based monitoring to track water quality and system efficiency.",
     tags: ["Sustainability", "IoT", "Engineering"],
-    image: PlaceHolderImages.find((img) => img.id === "water-recycling"),
+    image: placeholderImages.find((img) => img.id === "water-recycling"),
   },
 ];
 
@@ -328,5 +328,3 @@ export default function Home() {
     </>
   );
 }
-
-    
