@@ -23,29 +23,39 @@ import {
 import { ContactForm } from "@/app/contact/contact-form";
 import imageData from "@/lib/placeholder-images.json";
 
-const { placeholderImages } = imageData;
-
 const projects = [
   {
     title: "EEG-Based Health Monitoring System",
     description:
       "Developed a non-invasive health monitoring system using Electroencephalography (EEG) to analyze brain signals for early detection of neurological abnormalities. The project involved signal processing, machine learning model training, and a custom user interface for data visualization.",
     tags: ["Health Tech", "Machine Learning", "Signal Processing"],
-    image: placeholderImages.find((img) => img.id === "eeg-system"),
+    image: {
+      url: "https://images.unsplash.com/photo-1608499337372-2fea1e07da37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxicmFpbiUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzYyMTA4NzgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      alt: "Abstract image representing EEG technology",
+      hint: "brain technology",
+    },
   },
   {
     title: "Robotics Club Leadership",
     description:
       "Led a team of 15 students in the National Robotics Competition. As the team captain and lead programmer, I was responsible for designing the robot's control system, developing autonomous algorithms, and mentoring junior members. Our team successfully qualified for the nationals.",
     tags: ["Robotics", "Leadership", "C++", "Python"],
-    image: placeholderImages.find((img) => img.id === "robotics-club"),
+    image: {
+       url: "https://images.unsplash.com/photo-1637002722490-5f8ceed9774c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyb2JvdCUyMGFybXxlbnwwfHx8fDE3NjIxMDg3ODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+       alt: "Image of a robotic arm, representing robotics",
+       hint: "robot arm",
+    },
   },
   {
     title: "Water Recycling and Sustainability Prototype",
     description:
       "Designed and built a functional prototype for a small-scale greywater recycling system for residential use. This project focused on creating an affordable, low-maintenance solution using multi-stage filtration and IoT-based monitoring to track water quality and system efficiency.",
     tags: ["Sustainability", "IoT", "Engineering"],
-    image: placeholderImages.find((img) => img.id === "water-recycling"),
+    image: {
+      url: "https://images.unsplash.com/photo-1673522184378-48ce453b706a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d2F0ZXIlMjBwbGFudHxlbnwwfHx8fDE3NjIxMDg3ODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      alt: "Image of a water treatment facility",
+      hint: "water plant",
+    },
   },
 ];
 
@@ -231,11 +241,11 @@ export default function Home() {
               >
                 <div className="relative h-56 w-full">
                   <Image
-                    src={project.image?.imageUrl || `https://picsum.photos/seed/${index+1}/600/400`}
-                    alt={project.image?.description || project.title}
+                    src={project.image.url}
+                    alt={project.image.alt}
                     fill
                     className="object-cover"
-                    data-ai-hint={project.image?.imageHint}
+                    data-ai-hint={project.image.hint}
                   />
                 </div>
                 <CardHeader>
