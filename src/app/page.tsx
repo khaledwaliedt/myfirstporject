@@ -230,7 +230,7 @@ export default function Home() {
         {/* Projects Section */}
         <section id="projects" className="py-24">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl text-foreground">
+            <h2 className="text-5xl font-bold tracking-tight sm:text-7xl text-muted-foreground">
               My <span className="text-primary">Projects</span>
             </h2>
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -276,7 +276,7 @@ export default function Home() {
         {/* Honors Section */}
         <section id="honors" className="py-24">
            <div className="text-center mb-16">
-             <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-foreground">
+             <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-muted-foreground">
                <span className="text-primary">Honors</span> & Awards
              </h1>
              <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -309,7 +309,7 @@ export default function Home() {
         {/* Leadership and Volunteering Section */}
         <section id="activities" className="py-24">
            <div className="text-center mb-16">
-             <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-foreground">
+             <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-muted-foreground">
                Leadership & <span className="text-primary">Volunteering</span>
              </h1>
              <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -339,8 +339,8 @@ export default function Home() {
         <section id="contact" className="py-24">
           <div className="container mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h1 className="text-5xl font-bold tracking-tight sm:text-6xl text-foreground">
-                Get In Touch
+              <h1 className="text-5xl font-bold tracking-tight sm:text-6xl text-muted-foreground">
+                Get In <span className="text-primary">Touch</span>
               </h1>
               <p className="mt-4 text-xl text-muted-foreground">
                 Have a question or want to work together? Send me a message.
