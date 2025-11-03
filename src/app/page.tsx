@@ -6,9 +6,12 @@ import {
   Award,
   BrainCircuit,
   Github,
+  HeartHandshake,
+  Lightbulb,
   Linkedin,
   Medal,
   Twitter,
+  Users,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -99,16 +102,19 @@ const honors = [
 
 const activities = [
   {
+    icon: <Users className="h-16 w-16 text-primary" />,
     title: "Sadat STEMpire",
     description:
       "Instructed 1,500+ students, developed 20+ advanced assessments and mentored 160+ into national STEM schools.",
   },
   {
+    icon: <Lightbulb className="h-16 w-16 text-primary" />,
     title: "Endeavor Juniors' Lead Supervisor",
     description:
       "Mentored 200+ students in project innovation, evaluated 150+ research milestones, and orchestrated 10+ skill-building workshops.",
   },
   {
+    icon: <HeartHandshake className="h-16 w-16 text-primary" />,
     title: "Resala STEM Volunteer",
     description:
       "Distributed meals to 200+ homeless individuals, facilitated the restoration of 15+ homes, and spearheaded 5+ large-scale community clean-up initiatives.",
@@ -225,7 +231,7 @@ export default function Home() {
         <section id="projects" className="py-24">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl text-primary-foreground">
-              My <span className="title-stroke">Projects</span>
+              My <span className="text-primary">Projects</span>
             </h2>
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
               A selection of projects that showcase my passion for technology
@@ -271,7 +277,7 @@ export default function Home() {
         <section id="honors" className="py-24">
            <div className="text-center mb-16">
              <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-primary-foreground">
-               <span className="title-stroke">Honors</span> & Awards
+               <span className="text-primary">Honors</span> & Awards
              </h1>
              <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto">
                Recognition of my dedication and achievements in various STEM
@@ -304,7 +310,7 @@ export default function Home() {
         <section id="activities" className="py-24">
            <div className="text-center mb-16">
              <h1 className="text-5xl font-bold tracking-tight sm:text-7xl text-primary-foreground">
-               Leadership & <span className="title-stroke">Volunteering</span>
+               Leadership & <span className="text-primary">Volunteering</span>
              </h1>
              <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto">
                Engaging with my community and mentoring the next generation of
@@ -313,9 +319,17 @@ export default function Home() {
            </div>
            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
              {activities.map((activity, index) => (
-               <Card key={index} className="bg-card/50 backdrop-blur-sm border-primary/10 p-8 flex flex-col items-center text-center transition-all duration-300 hover:bg-card/70 hover:shadow-xl">
-                 <CardTitle className="text-2xl mb-4">{activity.title}</CardTitle>
-                 <CardDescription>{activity.description}</CardDescription>
+               <Card
+                 key={index}
+                 className="bg-card/50 backdrop-blur-sm border-primary/20 shadow-lg flex flex-col text-center items-center p-8 transition-all duration-300 hover:-translate-y-2 hover:border-primary/50"
+               >
+                 <div className="mb-6">{activity.icon}</div>
+                 <CardHeader className="p-0">
+                   <CardTitle className="text-2xl">{activity.title}</CardTitle>
+                 </CardHeader>
+                 <CardContent className="p-0 mt-4 flex-grow">
+                   <p className="text-muted-foreground">{activity.description}</p>
+                 </CardContent>
                </Card>
              ))}
            </div>
