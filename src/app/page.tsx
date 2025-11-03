@@ -21,7 +21,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ContactForm } from "@/app/contact/contact-form";
-import imageData from "@/lib/placeholder-images.json";
 
 const projects = [
   {
